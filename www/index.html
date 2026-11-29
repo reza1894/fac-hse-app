@@ -112,7 +112,7 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 <button data-v="mat" data-t="مواد و لیست‌ها"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>مواد و لیست‌های پایه</button></div>
 <div class="dx"><div class="lb">نمایش (روشن / تاریک)</div><div class="seg" id="seg"><button data-th="auto" onclick="setTheme('auto')">خودکار</button><button data-th="light" onclick="setTheme('light')">روشن</button><button data-th="dark" onclick="setTheme('dark')">تاریک</button></div>
 </div>
-<div class="df">آسیب جزئی • کمک‌های اولیه • بدون استراحت بیش از ۱ روز<div class="ver">نسخه برنامه: <bdi>V.2.2</bdi> &nbsp;•&nbsp; <a href="mailto:rjafari.hse@gmail.com" dir="ltr">rjafari.hse@gmail.com</a></div></div></aside>
+<div class="df">آسیب جزئی • کمک‌های اولیه • بدون استراحت بیش از ۱ روز<div class="ver">نسخه برنامه: <bdi>V.2.3</bdi> &nbsp;•&nbsp; <a href="mailto:rjafari.hse@gmail.com" dir="ltr">rjafari.hse@gmail.com</a></div></div></aside>
 
 <main>
 <section id="v-add" class="v on"><div class="card" id="eb">✎ در حال ویرایش یک مراجعه ثبت‌شده<div class="row"><button class="s" onclick="cancelEdit()">انصراف از ویرایش</button></div></div><div class="card"><h2>مشخصات مراجعه‌کننده</h2><p class="sub">اطلاعات فرد و زمان مراجعه</p>
@@ -135,7 +135,10 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 <section id="v-rep" class="v"><div class="card"><h2>گزارش مصرف مواد</h2>
 <div class="g2"><div><label>سال</label><select id="ry" onchange="rep()"></select></div><div><label>ماه</label><select id="rm" onchange="rep()"></select></div></div>
 <div id="rep" style="margin-top:12px;background:var(--card)"></div>
-<div class="row" style="margin-top:14px"><button onclick="xl()">⬇ خروجی Excel</button><button onclick="pdf()">⬇ خروجی PDF</button></div></div></section>
+<div class="row" style="margin-top:14px"><button onclick="xl()">⬇ خروجی Excel</button><button class="s" style="border:1.5px solid var(--pri)" onclick="$('fi').click()">⬆ دریافت گزارش</button></div>
+<div class="row" style="margin-top:10px"><button onclick="pdf()">⬇ خروجی PDF</button></div>
+<input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="display:none" onchange="imp(this)">
+<p class="sub" style="margin-top:10px">«دریافت گزارش»: فایل Excel خروجی همین برنامه را انتخاب کنید تا مراجعات آن به اطلاعات فعلی اضافه شود (موارد تکراری اضافه نمی‌شوند).</p></div></section>
 
 <section id="v-mat" class="v"><div class="card"><h2>فهرست مواد کمک‌های اولیه</h2>
 <div class="mr" style="grid-template-columns:1fr 90px 52px;margin-top:10px"><input id="mn" placeholder="نام ماده"><input id="mu" placeholder="واحد"><button onclick="addMat()">＋</button></div><div id="mats" style="margin-top:8px"></div></div>
@@ -275,6 +278,29 @@ while(y<H){const sh=Math.min(pg,H-y),s=document.createElement("canvas");s.width=
 out("FAC-firstaid-report-"+$("ry").value+"-"+$("rm").value+".pdf",p.output("blob"))}catch(e){toast("خطا در ساخت PDF")}}
 (function init(){const t=today(),y=+t.slice(0,4);$("ry").innerHTML=[y-1,y,y+1].map(v=>`<option ${v==y?"selected":""}>${v}</option>`).join("");
 $("rm").innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}" ${i+1==+t.slice(5,7)?"selected":""}>${m}</option>`).join("");dls();mats();reset();$("so").value=SORT;applyTheme()})();
+/* ---- import Excel ---- */
+const nd2=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/-/g,"/");
+const recKey=r=>[r.date,r.time,r.name,r.injury,r.cause,r.mats.map(m=>m.n+"="+m.q).join("|")].map(nz).join("#");
+function importAoa(aoa,units){const hi=aoa.findIndex(r=>r&&r.some(c=>String(c).trim()=="تاریخ")&&r.some(c=>String(c).includes("نام")));if(hi<0)return null;
+const H=aoa[hi].map(c=>String(c??"").trim()),ix=n=>H.findIndex(h=>h==n||h.startsWith(n));
+const c={date:ix("تاریخ"),time:ix("ساعت"),name:ix("نام و نام"),age:ix("سن"),block:ix("بلوک"),loc:ix("محل"),injury:ix("نوع آسیب"),cause:ix("علت"),desc:ix("شرح"),svc:ix("خدمات"),mats:ix("مواد")};
+const g=(r,k)=>c[k]<0?"":String(r[c[k]]??"").trim(),o={add:0,dup:0,bad:0,newMats:0},have=new Set(R.map(recKey));
+for(let i=hi+1;i<aoa.length;i++){const r=aoa[i];if(!r||r.every(x=>x===""||x==null))continue;
+const m=nd2(g(r,"date")).replace(/\s/g,"").match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+if(!m||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31||!g(r,"name")){o.bad++;continue}
+let time=c.time<0?"":r[c.time];if(typeof time=="number"){const t=Math.round(time*1440);time=p2(div(t,60)%24)+":"+p2(t%60)}else{time=(nd2(String(time??"").trim()).match(/\d{1,2}:\d{2}/)||[""])[0];if(time.length==4)time="0"+time}
+const mats=g(r,"mats").split(/[،;\n]/).map(x=>x.trim()).filter(Boolean).map(x=>{const mm=x.match(/^(.*?)\s*[×*]\s*([\d.]+)$/);return mm?{n:mm[1].trim(),q:+mm[2]}:null}).filter(Boolean);
+const rec={date:m[1]+"/"+p2(m[2])+"/"+p2(m[3]),time,name:g(r,"name"),age:nd2(g(r,"age")),block:g(r,"block"),loc:g(r,"loc"),injury:g(r,"injury"),cause:g(r,"cause"),desc:g(r,"desc"),svc:g(r,"svc"),mats},k=recKey(rec);
+if(have.has(k)){o.dup++;continue}have.add(k);R.push(Object.assign({id:Date.now()+i},rec));o.add++;
+for(const f of ["block","injury","cause","svc"])if(rec[f]&&!L[f].includes(rec[f]))L[f].push(rec[f]);
+mats.forEach(x=>{if(!M.some(y=>y[0]==x.n)){M.push([x.n,(units&&units[x.n])||""]);o.newMats++}})}
+st.set("recs",R);st.set("mats",M);st.set("lists",L);return o}
+function imp(inp){const f=inp.files[0];inp.value="";if(!f)return;const fr=new FileReader();fr.onerror=()=>toast("خواندن فایل ممکن نشد");
+fr.onload=()=>{try{const wb=XLSX.read(fr.result,{type:"array"}),nm=wb.SheetNames,sn=nm.includes("ثبت مراجعات")?"ثبت مراجعات":nm[0],aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:"",raw:true}),units={};
+[["گزارش مصرف",2],["ریز مصرف",6]].forEach(([n,ui])=>{const w=wb.Sheets[n];if(!w)return;XLSX.utils.sheet_to_json(w,{header:1,defval:""}).forEach(r=>{if(r[0]&&r[0]!="ماده"&&r[ui])units[String(r[0])]=String(r[ui])})});
+const o=importAoa(aoa,units);if(!o)return alert("ساختار فایل معتبر نیست. فقط فایل Excel خروجی همین برنامه قابل دریافت است.");
+bg();rep();mats();list();alert("دریافت گزارش انجام شد.\n\nمراجعه جدید اضافه‌شده: "+fa(o.add)+"\nتکراری (اضافه نشد): "+fa(o.dup)+"\nردیف نامعتبر: "+fa(o.bad)+(o.newMats?"\nماده جدید در فهرست مواد: "+fa(o.newMats):""))}catch(e){alert("خطا در خواندن فایل Excel")}};
+fr.readAsArrayBuffer(f)}
 /* ---- back button + swipe ---- */
 let lastBack=0;const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 function backAct(){if($("shov").classList.contains("on")){shClose();return"sheet"}
