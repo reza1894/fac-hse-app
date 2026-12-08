@@ -11,10 +11,7 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:14px Tahoma,Arial,s
 .top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--pri2),#0f5c4d 70%,#16806b);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;display:flex;align-items:center;gap:10px;border-bottom:4px solid var(--acc);box-shadow:0 3px 12px rgba(0,0,0,.18)}
 .logo{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
 .top h1{font-size:15px;margin:0;line-height:1.3}.top small{opacity:.8;font-size:10.5px}
-.burger{margin-right:auto;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);border:0;display:grid;place-items:center;padding:0}
-.burger span,.burger span:before,.burger span:after{display:block;width:20px;height:2.5px;background:#fff;border-radius:2px;position:relative;content:""}
-.burger span:before{position:absolute;top:-6.5px}.burger span:after{position:absolute;top:6.5px}
-main{padding:14px 12px calc(30px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
+main{padding:14px 12px calc(92px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
 h2{font-size:14px;margin:0 0 4px;color:var(--pri);display:flex;align-items:center;gap:8px}
 h2:before{content:"";width:5px;height:18px;border-radius:3px;background:var(--acc)}
@@ -40,14 +37,7 @@ th{background:var(--pri2);color:#fff;padding:8px;white-space:nowrap}td{border:1p
 .toast{position:fixed;top:80px;right:50%;transform:translateX(50%);background:var(--pri2);color:#fff;padding:11px 18px;border-radius:24px;display:none;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90%;text-align:center}
 .v{display:none}.v.on{display:block;animation:fi .25s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 /* drawer */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:40}.ov.on{opacity:1;pointer-events:auto}
-.drw{position:fixed;top:0;bottom:0;left:0;width:78%;max-width:310px;background:var(--card);z-index:50;transform:translateX(-105%);transition:transform .28s;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(0,0,0,.3)}.drw.on{transform:none}
-.dh{background:linear-gradient(160deg,var(--pri2),#16806b);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 18px;border-bottom:4px solid var(--acc)}
-.dh .logo{width:52px;height:52px;margin-bottom:10px}.dh b{font-size:15px;display:block}.dh small{opacity:.8;font-size:11px}
-.dn{padding:10px;flex:1;overflow:auto}.dn button{width:100%;display:flex;align-items:center;gap:12px;background:none;color:var(--tx);text-align:right;padding:13px 12px;border-radius:12px;margin-bottom:4px;font-weight:normal;font-size:14px}
-.dn button svg{stroke:var(--pri);flex:none}.dn button.on{background:var(--ok);color:var(--pri);font-weight:bold;box-shadow:inset -4px 0 0 var(--acc)}
 .bd{margin-right:auto;background:var(--acc);color:#222;border-radius:12px;padding:1px 8px;font-size:11px;font-weight:bold}
-.df{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--mut);border-top:1px solid var(--bd)}
 /* calendar */
 .dpo{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}.dpo.on{display:flex}
 .dp{background:var(--card);border-radius:20px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
@@ -59,15 +49,23 @@ th{background:var(--pri2);color:#fff;padding:8px;white-space:nowrap}td{border:1p
 .dpf{display:flex;gap:8px;padding:8px 12px 12px}.dpf button{flex:1;padding:10px}
 .pdfmode{--card:#fff;--tx:#14201e;--mut:#5d6f6b;--pri:#0f5c4d;--bd:#d3dedb;--ok:#e3f1ee;--fld:#fff;color:#14201e}
 
+/* bottom nav */
+.bn{position:fixed;bottom:0;right:0;left:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -4px 16px rgba(10,61,51,.1);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bn button{flex:1;position:relative;background:none;color:var(--mut);border-radius:0;font-size:10.5px;font-weight:normal;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bn button svg{stroke:currentColor}.bn button.on{color:var(--pri);font-weight:bold}.bn button.on:before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
+.bn .bd{position:absolute;top:3px;left:calc(50% + 5px);margin:0;font-size:9.5px;padding:0 6px;color:#222}
 /* lock */
 #lock{display:none;position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#0a3d33,#0f5c4d 60%,#16806b);color:#fff;align-items:center;justify-content:center;padding:24px;flex-direction:column;text-align:center}
-body.locked #lock{display:flex}body.locked .top,body.locked main,body.locked .drw,body.locked .ov,body.locked .dpo,body.locked .shov{display:none!important}
+body.locked #lock{display:flex}body.locked .top,body.locked main,body.locked .bn,body.locked .dpo,body.locked .shov{display:none!important}
 #lock .logo{width:76px;height:76px;border-radius:22px;margin-bottom:16px}#lock h1{font-size:19px;margin:0 0 6px}#lock p{opacity:.85;margin:0 0 22px;font-size:12.5px}
 #lock input{max-width:300px;text-align:center;font-size:20px;letter-spacing:6px;background:#fff;color:#14201e;border-color:transparent}
 #lock button{max-width:300px;width:100%;margin-top:12px;background:var(--acc);color:#222;padding:14px;font-size:15px}
 #lerr{min-height:22px;margin-top:12px;color:#ffd0cb;font-weight:bold;font-size:13px}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.shk{animation:shk .4s}
 
+.hk{display:flex;background:var(--card);border:1px solid var(--bd);border-bottom:3px solid var(--acc);border-radius:18px;padding:16px 10px;box-shadow:var(--sh);margin-bottom:14px}.hk div{flex:1;text-align:center;color:var(--mut);font-size:12px}.hk b{display:block;font-size:30px;color:var(--pri);line-height:1.3}
+.hcta{width:100%;height:58px;border-radius:16px;background:linear-gradient(135deg,#0f5c4d,#16806b);font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;box-shadow:0 6px 16px rgba(15,92,77,.28)}
+.ht{font-weight:bold;color:var(--pri);margin:4px 4px 10px}.hc{background:var(--card);border:1px solid var(--bd);border-right:5px solid var(--pri);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh)}.hc p{margin:3px 0 7px;font-size:12px;color:var(--mut)}
 /* picker input */
 .pk{cursor:pointer;padding-left:36px;background:var(--fld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2393a8a3' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 13px center}
 .shov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s;z-index:90}.shov.on{opacity:1;pointer-events:auto}
@@ -101,22 +99,22 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 <button onclick="unlock()">ورود</button><div id="lerr"></div></div>
 
 <div class="top"><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#0f5c4d" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
-<div><h1 id="pt">ثبت مراجعه</h1><small>بهداری FAC | HSE</small></div>
-<button class="burger" aria-label="منو" onclick="drw(1)"><span></span></button></div>
-
-<div class="ov" id="ov" onclick="drw(0)"></div>
-<aside class="drw" id="drw"><div class="dh"><div class="logo"><svg width="32" height="32" viewBox="0 0 24 24"><path fill="#0f5c4d" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div><b>بهداری FAC</b><small>ثبت مراجعات و گزارش مصرف کمک‌های اولیه</small></div>
-<div class="dn">
-<button class="on" data-v="add" data-t="ثبت مراجعه"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>ثبت مراجعه جدید</button>
-<button data-v="list" data-t="سوابق مراجعات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>سوابق مراجعات<span class="bd" id="bg">0</span></button>
-<button data-v="rep" data-t="گزارش مصرف"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>گزارش مصرف مواد</button>
-<button data-v="mat" data-t="مواد و لیست‌ها"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>مواد و لیست‌های پایه</button></div>
-<div class="dx"><div class="lb">نمایش (روشن / تاریک)</div><div class="seg" id="seg"><button data-th="auto" onclick="setTheme('auto')">خودکار</button><button data-th="light" onclick="setTheme('light')">روشن</button><button data-th="dark" onclick="setTheme('dark')">تاریک</button></div>
+<div><h1 id="pt">بهداری FAC</h1><small id="hsub">بهداری FAC | HSE</small></div>
 </div>
-<div class="df">آسیب جزئی • کمک‌های اولیه • بدون استراحت بیش از ۱ روز<div class="ver">نسخه برنامه: <bdi>V.2.4</bdi> &nbsp;•&nbsp; <a href="mailto:rjafari.hse@gmail.com" dir="ltr">rjafari.hse@gmail.com</a></div></div></aside>
+
+<nav class="bn" id="bn">
+<button class="on" data-v="home" data-t="بهداری FAC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>اصلی</button>
+<button data-v="add" data-t="ثبت مراجعه"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>ثبت</button>
+<button data-v="list" data-t="سوابق مراجعات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>سوابق<span class="bd" id="bg">0</span></button>
+<button data-v="rep" data-t="گزارش مصرف"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>گزارش</button>
+<button data-v="mat" data-t="مواد و لیست‌ها"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>مواد</button></nav>
 
 <main>
-<section id="v-add" class="v on"><div class="card" id="eb">✎ در حال ویرایش یک مراجعه ثبت‌شده<div class="row"><button class="s" onclick="cancelEdit()">انصراف از ویرایش</button></div></div><div class="card"><h2>مشخصات مراجعه‌کننده</h2><p class="sub">اطلاعات فرد و زمان مراجعه</p>
+<section id="v-home" class="v on"><div class="hk" id="hk"></div>
+<button class="hcta" onclick="newVisit()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت مراجعه جدید</button>
+<div class="ht">آخرین مراجعات</div><div id="hr"></div>
+<button class="s" style="width:100%;margin-top:2px" onclick="goPage('list')">مشاهده همه سوابق</button></section>
+<section id="v-add" class="v"><div class="card" id="eb">✎ در حال ویرایش یک مراجعه ثبت‌شده<div class="row"><button class="s" onclick="cancelEdit()">انصراف از ویرایش</button></div></div><div class="card"><h2>مشخصات مراجعه‌کننده</h2><p class="sub">اطلاعات فرد و زمان مراجعه</p>
 <label>تاریخ مراجعه (شمسی)</label><div class="dwrap"><input id="date" readonly placeholder="انتخاب تاریخ" onclick="dpOpen()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
 <div class="g2"><div><label>ساعت مراجعه</label><input id="time" type="time"></div><div><label>سن</label><input id="age" type="number" inputmode="numeric"></div></div>
 <label>نام و نام خانوادگی</label><input id="name"></div>
@@ -143,7 +141,9 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 
 <section id="v-mat" class="v"><div class="card"><h2>فهرست مواد کمک‌های اولیه</h2>
 <div class="mr" style="grid-template-columns:1fr 90px 52px;margin-top:10px"><input id="mn" placeholder="نام ماده"><input id="mu" placeholder="واحد"><button onclick="addMat()">＋</button></div><div id="mats" style="margin-top:8px"></div></div>
-<div class="card"><h2>لیست‌های پایه</h2><p class="sub">هر مورد در یک خط</p><div id="lists"></div></div></section>
+<div class="card"><h2>لیست‌های پایه</h2><p class="sub">هر مورد در یک خط</p><div id="lists"></div></div>
+<div class="card"><h2>نمایش و درباره برنامه</h2><div class="lb" style="font-size:12px;color:var(--mut);margin-top:6px">تم (روشن / تاریک)</div><div class="seg" id="seg"><button data-th="auto" onclick="setTheme('auto')">خودکار</button><button data-th="light" onclick="setTheme('light')">روشن</button><button data-th="dark" onclick="setTheme('dark')">تاریک</button></div>
+<div class="ver" style="text-align:center">آسیب جزئی • کمک‌های اولیه • بدون استراحت بیش از ۱ روز<br>نسخه برنامه: <bdi>V.2.4</bdi> &nbsp;•&nbsp; <a href="mailto:rjafari.hse@gmail.com" dir="ltr">rjafari.hse@gmail.com</a></div></div></section>
 </main>
 
 <div class="dpo" id="dpo" onclick="if(event.target==this)dpClose()"><div class="dp"><div class="dpt"><small>تاریخ انتخاب‌شده</small><b id="dpv"></b></div>
@@ -199,11 +199,10 @@ $("dpg").innerHTML=h;const cur=$("date").value;$("dpv").textContent=cur?fa(cur.s
 function dpPick(i){$("date").value=dp.y+"/"+p2(dp.m)+"/"+p2(i);dpClose()}
 function dpToday(){$("date").value=today();dpClose()}
 /* ---- navigation ---- */
-function drw(o){$("drw").classList.toggle("on",!!o);$("ov").classList.toggle("on",!!o)}
 let editId=null,SORT=st.get("sort","new"),TM=st.get("theme","auto");
-const PT={add:"ثبت مراجعه",list:"سوابق مراجعات",rep:"گزارش مصرف",mat:"مواد و لیست‌ها"};
-function goPage(v){document.querySelectorAll(".dn button").forEach(x=>x.classList.toggle("on",x.dataset.v==v));document.querySelectorAll(".v").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));$("pt").textContent=(v=="add"&&editId)?"ویرایش مراجعه":PT[v];if(v=="list")list();if(v=="rep")rep();if(v=="mat")mats();drw(0);scrollTo(0,0)}
-document.querySelectorAll(".dn button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="add"&&editId){editId=null;setEdit(false);reset()}goPage(b.dataset.v)});
+const PT={home:"بهداری FAC",add:"ثبت مراجعه",list:"سوابق مراجعات",rep:"گزارش مصرف",mat:"مواد و لیست‌ها"};
+function goPage(v){if(v=="home")home();document.querySelectorAll(".bn button").forEach(x=>x.classList.toggle("on",x.dataset.v==v));document.querySelectorAll(".v").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));$("pt").textContent=(v=="add"&&editId)?"ویرایش مراجعه":PT[v];if(v=="list")list();if(v=="rep")rep();if(v=="mat")mats();scrollTo(0,0)}
+document.querySelectorAll(".bn button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="add"&&editId){editId=null;setEdit(false);reset()}goPage(b.dataset.v)});
 /* ---- bottom-sheet picker ---- */
 const nz=s=>String(s??"").toLowerCase().replace(/[\u064B-\u065F\u0640]/g,"").replace(/[\u064A\u0649]/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/[\u0622\u0623\u0625]/g,"\u0627").replace(/[\u0629\u06C0]/g,"\u0647").replace(/[\u200c\u200f\u200e]/g," ").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 let SH={items:[],shown:[],val:"",allow:false,cb:null};
@@ -228,7 +227,12 @@ setInterval(()=>{if(TM=="auto")applyTheme()},60000);try{matchMedia("(prefers-col
 function dls(){}
 function addMr(n="",q=""){const d=document.createElement("div");d.className="mr";d.innerHTML=`<input class="pk" readonly inputmode="none" placeholder="انتخاب ماده…" value="${esc(n)}" onclick="pkMat(this)"><input type="number" step="any" inputmode="decimal" placeholder="تعداد" value="${q}"><button class="d" onclick="this.parentNode.remove()">✕</button>`;$("mrows").appendChild(d)}
 function reset(){["name","age","block","loc","injury","cause","desc","svc"].forEach(i=>$(i).value="");$("date").value=today();const n=new Date();$("time").value=p2(n.getHours())+":"+p2(n.getMinutes());$("mrows").innerHTML="";addMr();bg()}
-function bg(){$("bg").textContent=fa(R.length)}
+function bg(){$("bg").textContent=fa(R.length);home()}
+function newVisit(){if(editId){editId=null;setEdit(false);reset()}goPage("add")}
+function home(){const t=today(),ym=t.slice(0,7),mm=R.filter(r=>r.date.slice(0,7)==ym),ms=new Set();mm.forEach(r=>r.mats.forEach(x=>ms.add(x.n)));
+$("hk").innerHTML=`<div><b>${fa(R.filter(r=>r.date==t).length)}</b>امروز</div><div><b>${fa(mm.length)}</b>این ماه</div><div><b>${fa(ms.size)}</b>قلم ماده مصرفی</div>`;
+const key=r=>(r.date||"")+" "+(r.time||""),rc=R.slice().sort((a,b)=>key(b).localeCompare(key(a))||b.id-a.id).slice(0,3);
+$("hr").innerHTML=rc.map(r=>`<div class="hc"><b>${esc(r.name)}</b> <span style="color:var(--mut);font-size:12px">${esc(r.age?fa(r.age)+" ساله":"")}</span><p>${r.date==t?"امروز":fa(esc(r.date))} ${fa(esc(r.time))} | ${esc(r.block)} ${esc(r.loc)}</p><span class="chip">${esc(r.injury||"—")}</span><span class="chip">${esc(r.cause||"—")}</span></div>`).join("")||'<p style="color:var(--mut);text-align:center;padding:14px">هنوز مراجعه‌ای ثبت نشده است.</p>'}
 function setEdit(on){$("eb").style.display=on?"block":"none";$("sv").textContent=on?"✔ ذخیره تغییرات":"✔ ذخیره مراجعه"}
 function fill(r){["name","age","block","loc","injury","cause","desc","svc"].forEach(i=>$(i).value=r[i]??"");$("date").value=r.date;$("time").value=r.time||"";$("mrows").innerHTML="";(r.mats&&r.mats.length?r.mats:[{n:"",q:""}]).forEach(m=>addMr(m.n,m.q))}
 function edit(id){const r=R.find(x=>x.id==id);if(!r)return;editId=id;fill(r);setEdit(true);goPage("add")}
@@ -280,7 +284,7 @@ const {jsPDF}=window.jspdf,p=new jsPDF("p","mm","a4"),W=190,H=cv.height*W/cv.wid
 while(y<H){const sh=Math.min(pg,H-y),s=document.createElement("canvas");s.width=cv.width;s.height=sh*cv.width/W;s.getContext("2d").drawImage(cv,0,y*cv.width/W,cv.width,s.height,0,0,cv.width,s.height);p.addImage(s.toDataURL("image/jpeg",.92),"JPEG",10,12,W,sh);y+=pg;if(y<H)p.addPage()}
 out("FAC-firstaid-report-"+$("ry").value+"-"+$("rm").value+".pdf",p.output("blob"))}catch(e){toast("خطا در ساخت PDF")}}
 (function init(){const t=today(),y=+t.slice(0,4);$("ry").innerHTML=[y-1,y,y+1].map(v=>`<option ${v==y?"selected":""}>${v}</option>`).join("");
-$("rm").innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}" ${i+1==+t.slice(5,7)?"selected":""}>${m}</option>`).join("");dls();mats();reset();$("so").value=SORT;applyTheme()})();
+$("rm").innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}" ${i+1==+t.slice(5,7)?"selected":""}>${m}</option>`).join("");dls();mats();reset();$("so").value=SORT;applyTheme();try{const[a,b,c]=t.split("/").map(Number);$("hsub").textContent=new Intl.DateTimeFormat("fa-IR",{weekday:"long"}).format(new Date())+" "+fa(c)+" "+MONTHS[b-1]+" "+fa(a)}catch(e){}})();
 /* ---- import Excel ---- */
 const nd2=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/-/g,"/");
 const recKey=r=>[r.date,r.time,r.name,r.injury,r.cause,r.mats.map(m=>m.n+"="+m.q).join("|")].map(nz).join("#");
@@ -308,13 +312,8 @@ fr.readAsArrayBuffer(f)}
 let lastBack=0;const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 function backAct(){if($("shov").classList.contains("on")){shClose();return"sheet"}
 if($("dpo").classList.contains("on")){dpClose();return"cal"}
-if($("drw").classList.contains("on")){drw(0);return"drw"}
 const n=Date.now();if(n-lastBack<2000)return"exit";lastBack=n;toast("برای خروج ۲ بار روی کلید عقب لمس کنید");return"toast"}
 if(NATIVE){try{const A=Capacitor.Plugins.App;A.addListener("backButton",()=>{if(backAct()=="exit")A.exitApp()})}catch(e){}}
 else{try{history.pushState({a:1},"");addEventListener("popstate",()=>{if(backAct()!="exit")history.pushState({a:1},"");else history.back()})}catch(e){}}
-let tx=0,ty=0,tg=false;
-document.addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tg=!e.target.closest(".sc,input,textarea,select,.dp,.sh")},{passive:true});
-document.addEventListener("touchend",e=>{if(!tg||document.body.classList.contains("locked"))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
-const open=$("drw").classList.contains("on");if(!open&&dx>0&&tx<innerWidth*.4&&!$("shov").classList.contains("on")&&!$("dpo").classList.contains("on"))drw(1);else if(open&&dx<0)drw(0)},{passive:true});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
