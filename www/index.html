@@ -54,6 +54,7 @@ th{background:var(--pri2);color:#fff;padding:8px;white-space:nowrap}td{border:1p
 .bn button{flex:1;position:relative;background:none;color:var(--mut);border-radius:0;font-size:10.5px;font-weight:normal;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .bn button svg{stroke:currentColor}.bn button.on{color:var(--pri);font-weight:bold}.bn button.on:before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
 .bn .bd{position:absolute;top:3px;left:calc(50% + 5px);margin:0;font-size:9.5px;padding:0 6px;color:#222}
+mark{background:#ffe27a;color:#14201e;border-radius:3px;padding:0 1px}.mf{font-size:11px;color:var(--mut);margin:5px 0 2px}.mf span{display:inline-block;background:var(--ok);color:var(--pri);border-radius:10px;padding:1px 8px;margin-inline-start:5px}
 /* lock */
 #lock{display:none;position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#0a3d33,#0f5c4d 60%,#16806b);color:#fff;align-items:center;justify-content:center;padding:24px;flex-direction:column;text-align:center}
 body.locked #lock{display:flex}body.locked .top,body.locked main,body.locked .bn,body.locked .dpo,body.locked .shov{display:none!important}
@@ -127,7 +128,7 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 <button class="s" style="margin-top:8px;width:100%" onclick="addMr()">＋ افزودن ماده</button></div>
 <button class="big" id="sv" onclick="save()">✔ ذخیره مراجعه</button></section>
 
-<section id="v-list" class="v"><div class="card"><h2>سوابق مراجعات</h2><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="جستجو در تمام مراجعات…" oninput="list()"><button onclick="$('q').value='';list()">✕</button></div>
+<section id="v-list" class="v"><div class="card"><h2>سوابق مراجعات</h2><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="جستجو در نام، خدمات، مواد، شرح…" oninput="list()" autocomplete="off"><button onclick="$('q').value='';list()">✕</button></div>
 <div class="tools"><span class="chip" id="qc"></span><select id="so" onchange="SORT=this.value;st.set('sort',SORT);list()"><option value="new">جدیدترین اول</option><option value="old">قدیمی‌ترین اول</option><option value="name">نام (الف تا ی)</option></select></div>
 <div id="recs" style="margin-top:12px"></div></div></section>
 
@@ -143,7 +144,7 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 <div class="mr" style="grid-template-columns:1fr 90px 52px;margin-top:10px"><input id="mn" placeholder="نام ماده"><input id="mu" placeholder="واحد"><button onclick="addMat()">＋</button></div><div id="mats" style="margin-top:8px"></div></div>
 <div class="card"><h2>لیست‌های پایه</h2><p class="sub">هر مورد در یک خط</p><div id="lists"></div></div>
 <div class="card"><h2>نمایش و درباره برنامه</h2><div class="lb" style="font-size:12px;color:var(--mut);margin-top:6px">تم (روشن / تاریک)</div><div class="seg" id="seg"><button data-th="auto" onclick="setTheme('auto')">خودکار</button><button data-th="light" onclick="setTheme('light')">روشن</button><button data-th="dark" onclick="setTheme('dark')">تاریک</button></div>
-<div class="ver" style="text-align:center">آسیب جزئی • کمک‌های اولیه • بدون استراحت بیش از ۱ روز<br>نسخه برنامه: <bdi>V.2.4</bdi> &nbsp;•&nbsp; <a href="mailto:rjafari.hse@gmail.com" dir="ltr">rjafari.hse@gmail.com</a></div></div></section>
+<div class="ver" style="text-align:center">آسیب جزئی • کمک‌های اولیه • بدون استراحت بیش از ۱ روز<br>نسخه برنامه: <bdi>V.3.0</bdi> &nbsp;•&nbsp; <a href="mailto:rjafari.hse@gmail.com" dir="ltr">rjafari.hse@gmail.com</a></div></div></section>
 </main>
 
 <div class="dpo" id="dpo" onclick="if(event.target==this)dpClose()"><div class="dp"><div class="dpt"><small>تاریخ انتخاب‌شده</small><b id="dpv"></b></div>
@@ -245,16 +246,24 @@ const rec={date,time:$("time").value,name:$("name").value.trim(),age:$("age").va
 if(editId){R=R.map(x=>x.id==editId?Object.assign(rec,{id:editId}):x);st.set("recs",R);editId=null;setEdit(false);reset();toast("✔ تغییرات ذخیره شد");goPage("list");return}
 R.push(Object.assign({id:Date.now()},rec));st.set("recs",R);toast("✔ مراجعه ذخیره شد");reset();scrollTo(0,0)}
 function lev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
-function scoreR(t,ws,nm,kws){let s=0;for(const k of kws){if(t.includes(k)){s+=3;if(ws.some(w=>w.startsWith(k)))s++;if(nm.includes(k))s+=2}else if(k.length>=4&&ws.some(w=>Math.abs(w.length-k.length)<=1&&lev(w,k)<=1))s++}return s}
-function card(r,hit){return `<div class="rec ${hit?"hit":""}"><b>${esc(r.name)}</b> <span style="color:var(--mut)">${esc(r.age?fa(r.age)+" ساله":"")}</span><p>${fa(esc(r.date))} – ${fa(esc(r.time))} | ${esc(r.block)} ${esc(r.loc)}</p><div><span class="chip">${esc(r.injury||"—")}</span><span class="chip">${esc(r.cause||"—")}</span></div><p>خدمات: ${esc(r.svc||"—")}</p><p>مواد: ${esc(r.mats.map(m=>m.n+" ×"+m.q).join("، ")||"—")}</p>${r.desc?`<p>شرح: ${esc(r.desc)}</p>`:""}<div class="acts"><button class="s" onclick="edit(${r.id})">✎ ویرایش</button><button class="d" onclick="del(${r.id})">حذف</button></div></div>`}
-function list(){const kws=nz($("q").value.trim()).split(/\s+/).filter(Boolean),key=r=>(r.date||"")+" "+(r.time||"");
+const FLD=[["name","نام",5],["svc","خدمات",3],["mats","مواد",3],["desc","شرح",2],["injury","نوع آسیب",1.5],["cause","علت",1.5],["block","بلوک",1],["loc","محل",1],["age","سن",1],["date","تاریخ",1],["time","ساعت",.5]];
+const fval=(r,k)=>k=="mats"?r.mats.map(m=>m.n).join(" "):String(r[k]??"");
+function scoreRec(r,kws){const fs=FLD.map(([k,l,w])=>{const t=nz(fval(r,k));return{l,w,t,ws:t.split(/\s+/).filter(Boolean)}});let s=0,cov=0;const f=new Set();
+for(const kw of kws){let any=0;for(const x of fs){if(!x.t)continue;if(x.t.includes(kw)){s+=x.w+(x.ws.some(w=>w.startsWith(kw))?.5:0);f.add(x.l);any=1}else if(kw.length>=4&&x.ws.some(w=>Math.abs(w.length-kw.length)<=1&&lev(w,kw)<=1)){s+=x.w*.4;f.add(x.l);any=1}}cov+=any}
+if(s>0&&cov==kws.length)s+=5;return{s,f}}
+const RC={"ی":"[یيى]","ک":"[کك]","ا":"[اآأإ]","ه":"[هةۀ]","و":"[وؤ]"};
+function hlRe(kws){if(!kws.length)return null;const g="[\u064B-\u065F\u0640\u200c]*";
+return new RegExp(kws.map(k=>[...k].map(c=>/\d/.test(c)?"["+c+String.fromCharCode(1776+ +c)+String.fromCharCode(1632+ +c)+"]":(RC[c]||c.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&"))).join(g)).join("|"),"gi")}
+function hl(t,re){t=String(t??"");if(!re)return esc(t);re.lastIndex=0;let o="",i=0,m;while((m=re.exec(t))&&m[0]){o+=esc(t.slice(i,m.index))+"<mark>"+esc(m[0])+"</mark>";i=m.index+m[0].length}return o+esc(t.slice(i))}
+function card(r,hit,re,mf){const H=x=>hl(x,re);return `<div class="rec ${hit?"hit":""}"><b>${H(r.name)}</b> <span style="color:var(--mut)">${esc(r.age?fa(r.age)+" ساله":"")}</span><p>${fa(esc(r.date))} – ${fa(esc(r.time))} | ${H(r.block)} ${H(r.loc)}</p><div><span class="chip">${H(r.injury||"—")}</span><span class="chip">${H(r.cause||"—")}</span></div><p>خدمات: ${H(r.svc||"—")}</p><p>مواد: ${H(r.mats.map(m=>m.n+" ×"+m.q).join("، ")||"—")}</p>${r.desc?`<p>شرح: ${H(r.desc)}</p>`:""}${mf&&mf.size?`<div class="mf">تطابق در:${[...mf].map(x=>`<span>${x}</span>`).join("")}</div>`:""}<div class="acts"><button class="s" onclick="edit(${r.id})">✎ ویرایش</button><button class="d" onclick="del(${r.id})">حذف</button></div></div>`}
+function list(){const kws=nz($("q").value.trim()).split(/\s+/).filter(Boolean),re=hlRe(kws),key=r=>(r.date||"")+" "+(r.time||"");
 const cmp=SORT=="name"?(a,b)=>a.name.localeCompare(b.name,"fa"):SORT=="old"?(a,b)=>key(a).localeCompare(key(b))||a.id-b.id:(a,b)=>key(b).localeCompare(key(a))||b.id-a.id;
-const hit=[],rest=[];R.forEach(r=>{let s=0;if(kws.length){const t=nz([r.name,r.age,r.date,r.time,r.block,r.loc,r.injury,r.cause,r.desc,r.svc].concat(r.mats.map(m=>m.n+" "+m.q)).join(" "));s=scoreR(t,t.split(/\s+/),nz(r.name),kws)}(s>0?hit:rest).push({r,s})});
+const hit=[],rest=[];R.forEach(r=>{const x=kws.length?scoreRec(r,kws):{s:0,f:new Set()};(x.s>0?hit:rest).push({r,s:x.s,f:x.f})});
 hit.sort((a,b)=>b.s-a.s||cmp(a.r,b.r));rest.sort((a,b)=>cmp(a.r,b.r));
 $("qc").textContent=kws.length?fa(hit.length)+" مورد مرتبط یافت شد":fa(R.length)+" مراجعه";
-let h=hit.map(x=>card(x.r,1)).join("");
+let h=hit.map(x=>card(x.r,1,re,x.f)).join("");
 if(kws.length&&rest.length)h+=`<div class="sep">${hit.length?"سایر مراجعات":"موردی مطابق جستجو یافت نشد؛ همه مراجعات:"}</div>`;
-h+=rest.map(x=>card(x.r,0)).join("");$("recs").innerHTML=h||"<p style='color:var(--mut)'>مورد ثبت‌شده‌ای نیست.</p>"}
+h+=rest.map(x=>card(x.r,0,null,null)).join("");$("recs").innerHTML=h||"<p style='color:var(--mut)'>مورد ثبت‌شده‌ای نیست.</p>"}
 function del(id){if(!confirm("این مراجعه حذف شود؟"))return;R=R.filter(r=>r.id!=id);st.set("recs",R);bg();list()}
 function addMat(){const n=$("mn").value.trim();if(!n)return;if(M.some(m=>m[0]==n))return toast("نام تکراری است");M.push([n,$("mu").value.trim()]);st.set("mats",M);$("mn").value=$("mu").value="";mats()}
 function mats(){$("mats").innerHTML=M.map((m,i)=>`<div class="rec" style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;padding:6px 12px"><span>${esc(m[0])} <small style="color:var(--mut)">(${esc(m[1])})</small></span><button class="d" onclick="M.splice(${i},1);st.set('mats',M);mats()">حذف</button></div>`).join("");
