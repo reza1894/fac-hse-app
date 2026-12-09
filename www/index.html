@@ -128,8 +128,8 @@ try{var _t=JSON.parse(localStorage.getItem("theme")||'"auto"'),_h=new Date().get
 <button class="s" style="margin-top:8px;width:100%" onclick="addMr()">＋ افزودن ماده</button></div>
 <button class="big" id="sv" onclick="save()">✔ ذخیره مراجعه</button></section>
 
-<section id="v-list" class="v"><div class="card"><h2>سوابق مراجعات</h2><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="جستجو در نام، خدمات، مواد، شرح…" oninput="list()" autocomplete="off"><button onclick="$('q').value='';list()">✕</button></div>
-<div class="tools"><span class="chip" id="qc"></span><select id="so" onchange="SORT=this.value;st.set('sort',SORT);list()"><option value="new">جدیدترین اول</option><option value="old">قدیمی‌ترین اول</option><option value="name">نام (الف تا ی)</option></select></div>
+<section id="v-list" class="v"><div class="card"><h2>سوابق مراجعات</h2><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="جستجو در نام، خدمات، مواد، شرح…" oninput="recList()" autocomplete="off"><button onclick="$('q').value='';recList()">✕</button></div>
+<div class="tools"><span class="chip" id="qc"></span><select id="so" onchange="SORT=this.value;st.set('sort',SORT);recList()"><option value="new">جدیدترین اول</option><option value="old">قدیمی‌ترین اول</option><option value="name">نام (الف تا ی)</option></select></div>
 <div id="recs" style="margin-top:12px"></div></div></section>
 
 <section id="v-rep" class="v"><div class="card"><h2>گزارش مصرف مواد</h2>
@@ -202,7 +202,7 @@ function dpToday(){$("date").value=today();dpClose()}
 /* ---- navigation ---- */
 let editId=null,SORT=st.get("sort","new"),TM=st.get("theme","auto");
 const PT={home:"بهداری FAC",add:"ثبت مراجعه",list:"سوابق مراجعات",rep:"گزارش مصرف",mat:"مواد و لیست‌ها"};
-function goPage(v){if(v=="home")home();document.querySelectorAll(".bn button").forEach(x=>x.classList.toggle("on",x.dataset.v==v));document.querySelectorAll(".v").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));$("pt").textContent=(v=="add"&&editId)?"ویرایش مراجعه":PT[v];if(v=="list")list();if(v=="rep")rep();if(v=="mat")mats();scrollTo(0,0)}
+function goPage(v){if(v=="home")home();document.querySelectorAll(".bn button").forEach(x=>x.classList.toggle("on",x.dataset.v==v));document.querySelectorAll(".v").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));$("pt").textContent=(v=="add"&&editId)?"ویرایش مراجعه":PT[v];if(v=="list")recList();if(v=="rep")rep();if(v=="mat")mats();scrollTo(0,0)}
 document.querySelectorAll(".bn button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="add"&&editId){editId=null;setEdit(false);reset()}goPage(b.dataset.v)});
 /* ---- bottom-sheet picker ---- */
 const nz=s=>String(s??"").toLowerCase().replace(/[\u064B-\u065F\u0640]/g,"").replace(/[\u064A\u0649]/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/[\u0622\u0623\u0625]/g,"\u0627").replace(/[\u0629\u06C0]/g,"\u0647").replace(/[\u200c\u200f\u200e]/g," ").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -256,7 +256,7 @@ function hlRe(kws){if(!kws.length)return null;const g="[\u064B-\u065F\u0640\u200
 return new RegExp(kws.map(k=>[...k].map(c=>/\d/.test(c)?"["+c+String.fromCharCode(1776+ +c)+String.fromCharCode(1632+ +c)+"]":(RC[c]||c.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&"))).join(g)).join("|"),"gi")}
 function hl(t,re){t=String(t??"");if(!re)return esc(t);re.lastIndex=0;let o="",i=0,m;while((m=re.exec(t))&&m[0]){o+=esc(t.slice(i,m.index))+"<mark>"+esc(m[0])+"</mark>";i=m.index+m[0].length}return o+esc(t.slice(i))}
 function card(r,hit,re,mf){const H=x=>hl(x,re);return `<div class="rec ${hit?"hit":""}"><b>${H(r.name)}</b> <span style="color:var(--mut)">${esc(r.age?fa(r.age)+" ساله":"")}</span><p>${fa(esc(r.date))} – ${fa(esc(r.time))} | ${H(r.block)} ${H(r.loc)}</p><div><span class="chip">${H(r.injury||"—")}</span><span class="chip">${H(r.cause||"—")}</span></div><p>خدمات: ${H(r.svc||"—")}</p><p>مواد: ${H(r.mats.map(m=>m.n+" ×"+m.q).join("، ")||"—")}</p>${r.desc?`<p>شرح: ${H(r.desc)}</p>`:""}${mf&&mf.size?`<div class="mf">تطابق در:${[...mf].map(x=>`<span>${x}</span>`).join("")}</div>`:""}<div class="acts"><button class="s" onclick="edit(${r.id})">✎ ویرایش</button><button class="d" onclick="del(${r.id})">حذف</button></div></div>`}
-function list(){const kws=nz($("q").value.trim()).split(/\s+/).filter(Boolean),re=hlRe(kws),key=r=>(r.date||"")+" "+(r.time||"");
+function recList(){const kws=nz($("q").value.trim()).split(/\s+/).filter(Boolean),re=hlRe(kws),key=r=>(r.date||"")+" "+(r.time||"");
 const cmp=SORT=="name"?(a,b)=>a.name.localeCompare(b.name,"fa"):SORT=="old"?(a,b)=>key(a).localeCompare(key(b))||a.id-b.id:(a,b)=>key(b).localeCompare(key(a))||b.id-a.id;
 const hit=[],rest=[];R.forEach(r=>{const x=kws.length?scoreRec(r,kws):{s:0,f:new Set()};(x.s>0?hit:rest).push({r,s:x.s,f:x.f})});
 hit.sort((a,b)=>b.s-a.s||cmp(a.r,b.r));rest.sort((a,b)=>cmp(a.r,b.r));
@@ -264,7 +264,7 @@ $("qc").textContent=kws.length?fa(hit.length)+" مورد مرتبط یافت ش�
 let h=hit.map(x=>card(x.r,1,re,x.f)).join("");
 if(kws.length&&rest.length)h+=`<div class="sep">${hit.length?"سایر مراجعات":"موردی مطابق جستجو یافت نشد؛ همه مراجعات:"}</div>`;
 h+=rest.map(x=>card(x.r,0,null,null)).join("");$("recs").innerHTML=h||"<p style='color:var(--mut)'>مورد ثبت‌شده‌ای نیست.</p>"}
-function del(id){if(!confirm("این مراجعه حذف شود؟"))return;R=R.filter(r=>r.id!=id);st.set("recs",R);bg();list()}
+function del(id){if(!confirm("این مراجعه حذف شود؟"))return;R=R.filter(r=>r.id!=id);st.set("recs",R);bg();recList()}
 function addMat(){const n=$("mn").value.trim();if(!n)return;if(M.some(m=>m[0]==n))return toast("نام تکراری است");M.push([n,$("mu").value.trim()]);st.set("mats",M);$("mn").value=$("mu").value="";mats()}
 function mats(){$("mats").innerHTML=M.map((m,i)=>`<div class="rec" style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;padding:6px 12px"><span>${esc(m[0])} <small style="color:var(--mut)">(${esc(m[1])})</small></span><button class="d" onclick="M.splice(${i},1);st.set('mats',M);mats()">حذف</button></div>`).join("");
 $("lists").innerHTML=Object.keys(LN).map(k=>`<label>${LN[k]}</label><textarea rows="4" oninput="L['${k}']=this.value.split('\\n').map(x=>x.trim()).filter(Boolean);st.set('lists',L);dls()">${esc(L[k].join("\n"))}</textarea>`).join("")}
@@ -315,7 +315,7 @@ function imp(inp){const f=inp.files[0];inp.value="";if(!f)return;const fr=new Fi
 fr.onload=()=>{try{const wb=XLSX.read(fr.result,{type:"array"}),nm=wb.SheetNames,sn=nm.includes("ثبت مراجعات")?"ثبت مراجعات":nm[0],aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:"",raw:true}),units={};
 [["گزارش مصرف",2],["ریز مصرف",6]].forEach(([n,ui])=>{const w=wb.Sheets[n];if(!w)return;XLSX.utils.sheet_to_json(w,{header:1,defval:""}).forEach(r=>{if(r[0]&&r[0]!="ماده"&&r[ui])units[String(r[0])]=String(r[ui])})});
 const o=importAoa(aoa,units);if(!o)return alert("ساختار فایل معتبر نیست. فقط فایل Excel خروجی همین برنامه قابل دریافت است.");
-bg();rep();mats();list();alert("دریافت گزارش انجام شد.\n\nمراجعه جدید اضافه‌شده: "+fa(o.add)+"\nتکراری (اضافه نشد): "+fa(o.dup)+"\nردیف نامعتبر: "+fa(o.bad)+(o.newMats?"\nماده جدید در فهرست مواد: "+fa(o.newMats):""))}catch(e){alert("خطا در خواندن فایل Excel")}};
+bg();rep();mats();recList();alert("دریافت گزارش انجام شد.\n\nمراجعه جدید اضافه‌شده: "+fa(o.add)+"\nتکراری (اضافه نشد): "+fa(o.dup)+"\nردیف نامعتبر: "+fa(o.bad)+(o.newMats?"\nماده جدید در فهرست مواد: "+fa(o.newMats):""))}catch(e){alert("خطا در خواندن فایل Excel")}};
 fr.readAsArrayBuffer(f)}
 /* ---- back button + swipe ---- */
 let lastBack=0;const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
